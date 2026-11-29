@@ -13,7 +13,7 @@ class Alien(Sprite):
         self.settings = fleet.game.settings
         self.alien_type = alien_type
 
-        self.image = pygame.image.load(self.settings.alien)
+        self.image = pygame.image.load(self.settings.alien).convert_alpha()
         self.image = pygame.transform.scale(self.image, (self.settings.alien_width, self.settings.alien_height))
 
         if self.alien_type == 'armored':
@@ -32,7 +32,7 @@ class Alien(Sprite):
 
     def color_red(self):
         red_alien = self.image.copy()
-        red_alien.fill((255, 60, 60, 255), special_flags = pygame.BLEND_RGBA_MULT)
+        red_alien.fill((255, 45, 45, 255), special_flags = pygame.BLEND_RGBA_MULT)
         self.image = red_alien
 
     def damge(self, amount: int = 1):
