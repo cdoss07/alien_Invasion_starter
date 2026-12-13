@@ -15,7 +15,7 @@ class GameStats():
 
     def saved_score(self):
         self.path = self.settings.scores_file
-        if self.path.exists() and self.path.stat().st_sizeof() > 20:
+        if self.path.exists() and self.path.stat().st_size > 20:
             contents = self.path.read_text()
             scores = json.loads(contents)
             self.hi_score = scores.get('hi_score', 0)

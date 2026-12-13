@@ -36,14 +36,13 @@ class Settings:
         self.ship_speed = 5
         self.ship_start_amount = 3
         self.bullet_speed = 15
-        self.bullet_amount = 5
+        self.bullet_amount = 15
+        self.single_fire_amount = 5
         self.fleet_speed = 3
-        self.fleet_drop = 40
+        self.fleet_drop = 22
         self.bullet_width = 25
         self.bullet_height = 80
         self.alien_points = 50
-<<<<<<< Updated upstream
-=======
         self.spread_cooldown = 5000
         self.spread_x_speed = 3.0
         self.spread_max_shots = 5
@@ -51,17 +50,12 @@ class Settings:
         self.weak_alien_health = 1
         self.weak_points = 50
         self.armored_points = 75
->>>>>>> Stashed changes
 
 
     def increase_diff(self):
         self.ship_speed *= self.diff_scale
         self.bullet_speed *= self.diff_scale
-<<<<<<< Updated upstream
-        self.fleet_speed *= self.diff_scale
-=======
         self.fleet_speed *= self.diff_scale
         self.armored_alien_health = round(self.diff_scale * self.armored_alien_health)
         self.weak_points = int(self.weak_points * self.diff_scale)
         self.armored_points = int(self.armored_points * self.diff_scale)
->>>>>>> Stashed changes
