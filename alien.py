@@ -13,6 +13,20 @@ class Alien(Sprite):
         self.settings = fleet.game.settings
         self.image = pygame.image.load(self.settings.alien)
         self.image = pygame.transform.scale(self.image, (self.settings.alien_width, self.settings.alien_height))
+<<<<<<< Updated upstream
+=======
+
+        if self.alien_type == 'armored':
+            self.health = self.settings.armored_alien_health
+            self.points = self.settings.armored_points
+            self.color_red()
+        else:
+            self.health = self.settings.weak_alien_health
+            self.points = self.settings.weak_points
+
+
+
+>>>>>>> Stashed changes
         self.rect = self.image.get_rect()
         self.rect.x = x
         self.rect.y = y

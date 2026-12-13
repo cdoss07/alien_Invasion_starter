@@ -15,7 +15,7 @@ class GameStats():
 
     def saved_score(self):
         self.path = self.settings.scores_file
-        if self.path.exists() and self.path.stat.__sizeof__() > 20:
+        if self.path.exists() and self.path.stat().st_sizeof() > 20:
             contents = self.path.read_text()
             scores = json.loads(contents)
             self.hi_score = scores.get('hi_score', 0)
@@ -53,7 +53,7 @@ class GameStats():
 
     def update_score(self, collisions):
         for alien in collisions.values():
-            self.score += self.settings.alien_points
+            self.score += alien.points
 
     def update_level(self):
         self.level += 1
