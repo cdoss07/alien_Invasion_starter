@@ -80,15 +80,16 @@ class HUD:
         self.spread_rect.top = self.mode_rect.bottom + 10
 
     def draw_instructions(self):
-        popup = pygame.Rect(0, 0, 1120, 220)
+        popup = pygame.Rect(0, 0, 1000, 270)
         popup.center = self.boundaries.center
         pygame.draw.rect(self.screen, (15, 20, 40), popup)
         pygame.draw.rect(self.screen, (255, 215, 0), popup, 3)
 
         instructions = [
             "How To Play",
-            "Fire with [Spacebar] | To Activate the Sinlge Shot press [X] | To Activate the Multishot press [C]",
-            "You can fire 5 bullets at a time. The Mulitshot has a 5 Seconds cooldown once all shots have been fired",
+            "Fire:[Spacebar] | Sinlge Shot: [X] | Multishot: [C]",
+            "Max 5 Bullets On Screen at Once",
+            "Multishot: 5 shots with 5-Second Cooldown",
             "Weak Aliens: 1 HP (50pts) | Armored Aliens: 3 HP (75pts)",
             "Press SPACE or ENTER to takeoff!"
         ]
