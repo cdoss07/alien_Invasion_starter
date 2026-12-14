@@ -31,6 +31,7 @@ class AlienInvasion:
 
         self.play_button = Button(self, 'START')
         self.game_active = False
+        self.show_instructions = False
         
         pygame.mixer.init()
         self.laser_sound = pygame.mixer.Sound(self.settings.lasersound)
@@ -42,10 +43,11 @@ class AlienInvasion:
         while True:
             self._check_events()
             self.screen.fill((230, 230, 230))
-            if self.game_active:
+            if self.game_active and not self.show_instructions:
                 self.ship.update()
                 self.alien_fleet.update_fleet()
                 self._check_collisions()
+                self.HUD.update_weapon()
             self._update_screen()
             self.clock.tick(self.settings.FPS)
 
@@ -75,6 +77,7 @@ class AlienInvasion:
         if self.stats.ships_left > 0:
             self.stats.ships_left -= 1
             self.reset_level()
+            self.ship.center_ship()
             sleep(0.5)
         else:
             self.game_active = False
@@ -92,9 +95,13 @@ class AlienInvasion:
         self.settings.dynamic_settings()
         self.stats.reset_stats()
         self.HUD.update_scores()
+        self.HUD.update_level()
+        self.arsenal.update_arsenal()
+        self.HUD.update_weapon()
         self.reset_level()
         self.ship.center_ship()
         self.game_active = True
+        self.show_instructions = True
         pygame.mouse.set_visible(False)
          
     def _update_screen(self):
@@ -106,6 +113,8 @@ class AlienInvasion:
         if not self.game_active:
             self.play_button.draw()
             pygame.mouse.set_visible(True)
+        elif self.show_instructions:
+            self.HUD.draw_instructions()
 
         self.arsenal.draw_arsenal()
         pygame.display.flip()
@@ -124,10 +133,16 @@ class AlienInvasion:
 
     def check_button_clicked(self):
         mouse_pos = pygame.mouse.get_pos()
-        if self.play_button.check_clicked(mouse_pos):
+        if not self.game_active and self.play_button.check_clicked(mouse_pos):
             self.restart_game()
 
     def _check_keydown_events(self, event):
+
+        if self.show_instructions:
+            if event.key in (pygame.K_SPACE, pygame.K_RETURN):
+                self.show_instructions = False
+            return
+
         if event.key == pygame.K_RIGHT:
                 self.ship.moving_right = True
         elif event.key == pygame.K_LEFT:
