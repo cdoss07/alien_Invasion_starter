@@ -37,7 +37,7 @@ class Settings:
         self.ship_start_amount = 3
         self.bullet_speed = 15
         self.bullet_amount = 15
-        self.single_fire_amount = 5
+        self.single_fire_bullet_amount = 5
         self.fleet_speed = 3
         self.fleet_drop = 22
         self.bullet_width = 25
