@@ -15,6 +15,7 @@ class HUD:
         self.update_scores()
         self.setup_life_image()
         self.update_level()
+        self.update_weapon()
 
     def setup_life_image(self):
         self.life_image = pygame.image.load(self.settings.ship)
@@ -52,6 +53,30 @@ class HUD:
         self.level_rect = self.level_image.get_rect()
         self.level_rect.left =  self.padding
         self.level_rect.top = self.life_rect.bottom + self.padding
+
+    def update_weapon(self):
+        arsenal = self.game.arsenal
+        mode_name = "Mulitshot [C]" if arsenal.fire_mode == 3 else "Single Shot [X]"
+        mode_color = (255, 215, 0) if arsenal.fire_mode == 3 else self.settings.text_color
+
+        mode_text = f'Mode {mode_name}'
+        self.mode_image = self.font.render(mode_text, True, mode_color, None)
+        self.mode_rect = self.mode_image.get_rect()
+        self.mode_rect.left = self.padding
+        self.mode_rect.top = self.level_rect.bottom + self.padding
+
+        if arsenal.cooldown:
+            cooldown_countdown = arsenal.get_cooldown_remaining()
+            spread_text = f'Mulitshot Cooldown: {cooldown_countdown:.1f}s'
+            spread_color = (255, 80, 80)
+        else:
+            spread_text = f'Multishot Left: {arsenal.spread_shots_remaining}/{self.settings.spread_max_shots}'
+            spread_color = (120, 255, 120)
+
+        self.spread_image = self.font.render(spread_text, True, spread_color, None)
+        self.spread_rect = self.spread_image.get_rect()
+        self.spread_rect.left = self.padding
+        self.spread_rect.top = self.mode_rect.bottom + 10
 
     def draw_lives(self):
         current_x = self.padding
