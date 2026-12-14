@@ -32,6 +32,7 @@ class AlienInvasion:
         self.play_button = Button(self, 'START')
         self.game_active = False
         self.show_instructions = False
+        self.game_over = False
         
         pygame.mixer.init()
         self.laser_sound = pygame.mixer.Sound(self.settings.lasersound)
@@ -81,6 +82,7 @@ class AlienInvasion:
             sleep(0.5)
         else:
             self.game_active = False
+            self.game_over = True
 
 
         print(self.stats.ships_left)
@@ -101,6 +103,7 @@ class AlienInvasion:
         self.reset_level()
         self.ship.center_ship()
         self.game_active = True
+        self.game_over = False
         self.show_instructions = True
         pygame.mouse.set_visible(False)
          
@@ -111,6 +114,8 @@ class AlienInvasion:
         self.HUD.draw()
 
         if not self.game_active:
+            if self.game_over:
+                self.HUD.draw_game_over()
             self.play_button.draw()
             pygame.mouse.set_visible(True)
         elif self.show_instructions:

@@ -57,7 +57,7 @@ class HUD:
 
     def update_weapon(self):
         arsenal = self.game.arsenal
-        mode_name = "Mulitshot [C]" if arsenal.fire_mode == 3 else "Single Shot [X]"
+        mode_name = "Multishot [C]" if arsenal.fire_mode == 3 else "Single Shot [X]"
         mode_color = (255, 215, 0) if arsenal.fire_mode == 3 else self.settings.text_color
 
         mode_text = f'Mode {mode_name}'
@@ -87,7 +87,7 @@ class HUD:
 
         instructions = [
             "How To Play",
-            "Fire:[Spacebar] | Sinlge Shot: [X] | Multishot: [C]",
+            "Fire:[Spacebar] | Single Shot: [X] | Multishot: [C]",
             "Max 5 Bullets On Screen at Once",
             "Multishot: 5 shots with 5-Second Cooldown",
             "Weak Aliens: 1 HP (50pts) | Armored Aliens: 3 HP (75pts)",
@@ -107,6 +107,25 @@ class HUD:
         for _ in range(self.stats.ships_left):
             self.screen.blit(self.life_image, (current_x, current_y))
             current_x += self.life_rect.width + self.padding
+
+    def draw_game_over(self):
+        popup = pygame.Rect(0, 0, 760, 140)
+        popup.centerx = self.boundaries.centerx
+        popup.bottom = self.boundaries.centery - 45
+        pygame.draw.rect(self.screen, (15, 20, 40), popup)
+        pygame.draw.rect(self.screen, (255, 80, 80), popup, 3)
+
+        game_over = [
+            "GAME OVER",
+            f'Final Score: {self.stats.score:,.0f} | Click Start to Play Again'
+        ]
+
+        y_pos = popup.top + 25
+        for text in game_over:
+            tint = (255, 80, 80) if text == "GAME OVER" else self.settings.text_color
+            text_image = self.font.render(text, True, tint, None)
+            self.screen.blit(text_image, text_image.get_rect(centerx = popup.centerx, top = y_pos))
+            y_pos += 48
 
     def draw(self):
         self.screen.blit(self.hi_score_image,self.hi_score_rect)
