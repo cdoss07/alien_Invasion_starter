@@ -1,3 +1,4 @@
+import pygame
 import pygame.font
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
@@ -78,6 +79,27 @@ class HUD:
         self.spread_rect.left = self.padding
         self.spread_rect.top = self.mode_rect.bottom + 10
 
+    def draw_instructions(self):
+        popup = pygame.Rect(0, 0, 1120, 220)
+        popup.center = self.boundaries.center
+        pygame.draw.rect(self.screen, (15, 20, 40), popup)
+        pygame.draw.rect(self.screen, (255, 215, 0), popup, 3)
+
+        instructions = [
+            "How To Play",
+            "Fire with [Spacebar] | To Activate the Sinlge Shot press [X] | To Activate the Multishot press [C]",
+            "You can fire 5 bullets at a time. The Mulitshot has a 5 Seconds cooldown once all shots have been fired",
+            "Weak Aliens: 1 HP (50pts) | Armored Aliens: 3 HP (75pts)",
+            "Press SPACE or ENTER to takeoff!"
+        ]
+
+        y_pos = popup.top + 25
+        for text in instructions:
+            tint = (255, 215, 0) if text == "How To Play" else self.settings.text_color
+            text_image = self.font.render(text, True, tint, None)
+            self.screen.blit(text_image, text_image.get_rect(centerx = popup.centerx, top = y_pos))
+            y_pos += 42
+
     def draw_lives(self):
         current_x = self.padding
         current_y = self.padding
@@ -90,4 +112,6 @@ class HUD:
         self.screen.blit(self.max_score_image,self.max_score_rect)
         self.screen.blit(self.score_image,self.score_rect)
         self.screen.blit(self.level_image,self.level_rect)
+        self.screen.blit(self.mode_image,self.mode_rect)
+        self.screen.blit(self.spread_image,self.spread_rect)
         self.draw_lives()
