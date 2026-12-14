@@ -21,10 +21,10 @@ class AlienInvasion:
         self.bg = pygame.image.load(self.settings.bg_file)
         self.bg = pygame.transform.scale(self.bg, (self.settings.screen_width, self.settings.screen_height))
         self.stats = GameStats(self)
+        self.arsenal = Arsenal(self)
         self.HUD = HUD(self)
         self.clock = pygame.time.Clock()
 
-        self.arsenal = Arsenal(self)
         self.ship = Ship(self, self.arsenal)
         self.alien_fleet = AlienFleet(self)
         self.alien_fleet.create_fleet()
@@ -132,6 +132,10 @@ class AlienInvasion:
                 self.ship.moving_right = True
         elif event.key == pygame.K_LEFT:
                 self.ship.moving_left = True
+        elif event.key == pygame.K_x:
+            self.arsenal.set_fire_mode(1)
+        elif event.key == pygame.K_c:
+            self.arsenal.set_fire_mode(3)
         elif event.key == pygame.K_SPACE:
                 if self.ship.fire():
                     self.laser_sound.play()

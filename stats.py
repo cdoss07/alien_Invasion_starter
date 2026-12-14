@@ -1,4 +1,3 @@
-#from pathlib import Path
 import json
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
@@ -52,7 +51,7 @@ class GameStats():
             self.hi_score = self.score
 
     def update_score(self, collisions):
-        for alien in collisions.values():
+        for alien in collisions.keys():
             self.score += alien.points
 
     def update_level(self):
