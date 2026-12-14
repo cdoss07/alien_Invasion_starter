@@ -20,6 +20,19 @@ class Arsenal:
         if mode in (1, 3):
             self.fire_mode = mode
 
+    def reset_arsenal(self):
+        self.arsenal.empty()
+        self.fire_mode = 1
+        self.spread_shots_remaining = self.settings.spread_max_shots
+        self.cooldown = False
+        self.cooldown_start_time = 0
+
+    def get_cooldown_remaining(self):
+        if not self.cooldown:
+            return 0.0
+        elapsed = pygame.time.get_ticks() - self.cooldown_start_time
+        return max(0.0, (self.settings.spread_cooldown - elapsed) / 1000.0)
+
     def remove_bullet_off_screen(self):
         for bullet in self.arsenal.copy():
             if (bullet.rect.bottom <= 0 or bullet.rect.right < 0 or bullet.rect.left > self.settings.screen_width):

@@ -68,7 +68,7 @@ class HUD:
 
         if arsenal.cooldown:
             cooldown_countdown = arsenal.get_cooldown_remaining()
-            spread_text = f'Mulitshot Cooldown: {cooldown_countdown:.1f}s'
+            spread_text = f'Multishot Cooldown: {cooldown_countdown:.1f}s'
             spread_color = (255, 80, 80)
         else:
             spread_text = f'Multishot Left: {arsenal.spread_shots_remaining}/{self.settings.spread_max_shots}'

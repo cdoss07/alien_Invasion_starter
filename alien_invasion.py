@@ -96,7 +96,7 @@ class AlienInvasion:
         self.stats.reset_stats()
         self.HUD.update_scores()
         self.HUD.update_level()
-        self.arsenal.update_arsenal()
+        self.arsenal.reset_arsenal()
         self.HUD.update_weapon()
         self.reset_level()
         self.ship.center_ship()
